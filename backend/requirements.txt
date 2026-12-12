@@ -1,0 +1,15 @@
+fastapi
+uvicorn
+python-dotenv
+pydantic
+sqlalchemy
+psycopg[binary]
+pandas
+numpy
+scikit-learn
+xgboost
+joblib
+matplotlib
+httpx
+neo4j
+pytest
