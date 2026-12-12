@@ -134,7 +134,8 @@ def main():
     ax[2].bar([d["hour"] for d in metrics["fraud_by_hour"]], [d["rate"] for d in metrics["fraud_by_hour"]])
     ax[2].set_title("Fraud rate by hour, IST (%)")
     fig.tight_layout()
-    fig.savefig(ART.parents[1] / "docs" / "eda.png", dpi=130)
+    docs_dir = ART.parents[1] / "docs"
+    fig.savefig((docs_dir if docs_dir.is_dir() else ART) / "eda.png", dpi=130)
     print(pd.DataFrame(comparison).drop(columns="confusion").to_string(index=False))
     print("ensemble confusion matrix:", comparison[-1]["confusion"])
     print(pd.DataFrame(scenarios).to_string(index=False))
